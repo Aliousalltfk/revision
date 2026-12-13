@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Révisions · L3 Com · CEO</title>
+<meta name="claude:search" content="Application de révision pour un étudiant de Licence 3 Communication (parcours CEO, groupe TD10, UGB). Elle suit les semestres 5 et 6, les matières de rattrapage de L1, génère un planning de révision quotidien, place automatiquement des révisions avant chaque date d’examen, et propose un minuteur et des statistiques. Design sobre en noir et blanc, proche d’un agenda d’étudiant.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+<style>
+:root{--bg:#f3f4fb;--card:#fff;--tx:#14162b;--mu:#69708a;--bd:#e7e9f3;--pr:#6366f1;--pr2:#a855f7;--S5:#6366f1;--S6:#0d9488;--L1:#f59e0b;--ex:#ef4444;--ok:#10b981;--ac:#6366f1;--ac2:#eef0ff;--er:#ef4444;--sh:0 8px 28px rgba(50,56,120,.09);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0b18;--card:#15172b;--tx:#eef0ff;--mu:#9aa0bf;--bd:#262a47;--ac2:#1f2247;--sh:0 8px 28px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--bg:#0a0b18;--card:#15172b;--tx:#eef0ff;--mu:#9aa0bf;--bd:#262a47;--ac2:#1f2247;--sh:0 8px 28px rgba(0,0,0,.4)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 400px at 100% -50px,rgba(168,85,247,.14),transparent),radial-gradient(800px 380px at -10% 0,rgba(99,102,241,.14),transparent),var(--bg);background-attachment:fixed;color:var(--tx);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+.hd{max-width:900px;margin:0 auto;padding:12px 16px 8px}
+h1{font-size:18px;margin:0;display:flex;justify-content:space-between;align-items:center;font-weight:750}
+h1 span{background:linear-gradient(90deg,var(--pr),var(--pr2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 small{color:var(--mu);font-weight:500;font-size:12px}
+nav{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:2px}
+nav button{display:inline-flex;gap:6px;align-items:center;flex:none;border:1px solid var(--bd);border-radius:99px;background:var(--card);color:var(--mu);padding:7px 14px;font:inherit;font-size:13.5px;font-weight:550;cursor:pointer}
+nav button.on{background:linear-gradient(135deg,var(--pr),var(--pr2));color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(99,102,241,.35)}
+main{max-width:900px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:var(--sh)}
+h2{font-size:16px;margin:0 0 8px;font-weight:700;display:flex;gap:8px;align-items:center}h2 .tag{margin-left:auto}
+h3{font-size:12px;margin:18px 0 6px;color:var(--mu);text-transform:uppercase;letter-spacing:.07em;font-weight:700}
+.row{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--bd)}
+.row:first-of-type{border-top:0}
+.t{font-variant-numeric:tabular-nums;color:var(--mu);font-size:12.5px;min-width:88px;font-weight:600}
+.grow{flex:1;min-width:0}.mu{color:var(--mu);font-size:13px}
+.past{opacity:.45}
+.av{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:750;background:var(--c,#64748b)}
+.S5{--c:var(--S5)}.S6{--c:var(--S6)}.L1{--c:var(--L1)}
+.tag{font-size:11px;padding:3px 9px;border-radius:99px;background:var(--ac2);color:var(--pr);font-weight:650;white-space:nowrap}
+.tag.ex{background:var(--ex);color:#fff}.tag.ok{background:rgba(16,185,129,.15);color:var(--ok)}
+button.b,select,input,textarea{font:inherit;font-size:14px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 12px}
+input[type=checkbox]{accent-color:var(--pr);width:19px;height:19px;padding:0}
+button.b{cursor:pointer;font-weight:550}button.p{background:linear-gradient(135deg,var(--pr),var(--pr2));color:#fff;border-color:transparent;box-shadow:0 6px 14px rgba(99,102,241,.3)}button.x{color:var(--er)}
+.seg{display:inline-flex;border:1px solid var(--bd);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;color:var(--mu);padding:8px 13px;font:inherit;font-size:13px;font-weight:550;cursor:pointer}
+.seg button.on{background:linear-gradient(135deg,var(--pr),var(--pr2));color:#fff}
+.hero{background:linear-gradient(135deg,#4f46e5,#9333ea 60%,#db2777);color:#fff;border-radius:22px;padding:22px;margin-bottom:14px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:0 14px 34px rgba(99,102,241,.4)}
+.hero small{opacity:.8;display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:650}.hero b{font-size:21px;line-height:1.25;display:block;margin:4px 0}
+.hero button{border:0;border-radius:12px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;background:#fff;color:#4f46e5}
+.hi{font-size:22px;font-weight:750;margin:2px 0 12px}.hi span{display:block;font-size:13px;color:var(--mu);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;box-shadow:var(--sh)}.kpi b{font-size:26px;display:block;font-weight:750;line-height:1.2}.kpi span{color:var(--mu);font-size:12px}
+.kpi.g b{background:linear-gradient(90deg,var(--pr),var(--pr2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ring{width:78px;height:78px;border-radius:50%;background:conic-gradient(var(--pr) var(--p),var(--bd) 0);display:grid;place-items:center;flex:none}
+.ring i{width:60px;height:60px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-style:normal;font-weight:750;font-size:15px}
+.bar{height:8px;background:var(--bd);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pr),var(--pr2));border-radius:9px}
+.chart{display:flex;align-items:flex-end;gap:10px;height:140px}.chart div{flex:1;text-align:center;font-size:11px;color:var(--mu)}.chart i{display:block;background:linear-gradient(180deg,var(--pr2),var(--pr));border-radius:8px 8px 3px 3px;min-height:3px;margin-bottom:5px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.wd{text-align:center;padding:9px 2px;border-radius:14px;background:var(--ac2)}.wd small{display:block;color:var(--mu);text-transform:uppercase;font-size:10px;font-weight:700}.wd b{font-size:17px}
+.wd.on{background:linear-gradient(135deg,var(--pr),var(--pr2));color:#fff}.wd.on small{color:#fff;opacity:.8}
+.wd span{display:flex;gap:3px;justify-content:center;min-height:8px;margin-top:3px}.dt{width:6px;height:6px;border-radius:50%;background:var(--S6)}.dt.rv{background:var(--pr)}.dt.ex{background:var(--ex)}.wd.on .dt{box-shadow:0 0 0 1.5px #fff}
+.tmr{border-left:5px solid var(--pr2)}
+.timer{text-align:center;font-size:76px;font-weight:800;font-variant-numeric:tabular-nums;margin:14px 0;letter-spacing:-.03em;background:linear-gradient(90deg,var(--pr),var(--pr2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.form{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.free{border:1px dashed var(--bd);border-radius:12px;padding:7px 12px;color:var(--mu);font-size:12px;margin-top:8px}
+.note{background:var(--ac2);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--mu);margin-bottom:14px}
+details{border-top:1px solid var(--bd)}details:first-of-type{border-top:0}
+summary{display:flex;gap:12px;align-items:center;padding:12px 0;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}summary::after{content:"›";color:var(--mu);font-size:22px;transition:transform .15s}
+details[open]>summary::after{transform:rotate(90deg)}
+.det{padding:0 0 14px}.ch{display:flex;gap:8px;align-items:center;padding:4px 0}
+.ic{flex:none;vertical-align:-3px}.mu .ic{vertical-align:-2px;opacity:.8}ol.st{padding-left:20px;margin:8px 0;color:var(--mu);font-size:14px}ol.st li{margin-bottom:6px}ol.st b{color:var(--tx)}
+</style>
+</head>
+<body>
+<header><div class="hd"><h1><span>Révisions · L3 Com · CEO</span><small id="clock"></small></h1><nav id="nav"></nav></div></header>
+<main id="main"></main>
+<script>
+const $=s=>document.querySelector(s),K='revl3com2';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dd=k=>new Date(k+'T12:00:00'),add=(k,n)=>dk(new Date(dd(k).getTime()+n*864e5)),diff=(a,b)=>Math.round((dd(a)-dd(b))/864e5);
+const JR=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+const lab=k=>{const d=dd(k);return JR[d.getDay()]+' '+d.getDate()+'/'+String(d.getMonth()+1).padStart(2,'0')};
+const tm=s=>{const[a,b]=s.split(':');return +a*60+ +b};
+const ft=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const hm=m=>m>=60?Math.floor(m/60)+'h'+String(m%60).padStart(2,'0'):m+' min';
+const today=()=>dk(new Date());
+const IC={home:'<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',book:'<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',redo:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',target:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',timer:'<path d="M10 2h4"/><path d="M12 14l3-3"/><circle cx="12" cy="14" r="8"/>',chart:'<path d="M18 20V10M12 20V4M6 20v-6"/>',cloud:'<path d="M18 10h-1.3A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>',moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',play:'<path d="M6 4l14 8-14 8z"/>'};
+const ic=(n,z=18)=>`<svg class="ic" width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
+// st: on = commencée (dans l’emploi du temps) · next = pas encore commencée · cat = rattrapage L1
+const mk=(id,n,sem,c,st)=>({id,n,sem,c,st,ex:'',ch:[]});
+const DEF={subs:[
+mk('tfac','Textes fondamentaux et approches critiques (TFAC)','S5',3,'on'),
+mk('rsn','Théories des réseaux socionumériques (RSN)','S5',3,'on'),
+mk('pao','PAO (InDesign)','S5',2,'on'),
+mk('cdc','Cahier des charges et TDR','S5',3,'on'),
+mk('grc','Communication dans la gestion de la relation client','S5',2,'on'),
+mk('emf','Éducation aux médias et fact checking','S5',1,'on'),
+mk('si','Système d’information de l’entreprise','S5',2,'next'),
+mk('jd','Journal du département','S5',3,'next'),
+mk('gp','Gestion de projet','S5',2,'next'),
+mk('scd','Stratégie de com digitale','S5',2,'next'),
+mk('ev','Communication événementielle','S5',3,'next'),
+mk('en','Anglais appliqué','S5',1,'next'),
+mk('mc','Master class','S5',2,'next'),
+mk('ad','Analyse de discours','S6',2,'on'),
+mk('sp','Semaine professionnelle','S6',2,'next'),
+mk('pt','Projet tutoré','S6',2,'next'),
+mk('stg','Stage','S6',3,'next'),
+mk('reg','Régulation et autorégulation des espaces de communication','S6',2,'next'),
+mk('ent','Entrepreneuriat','S6',2,'next'),
+mk('cpt','Comptabilité','S6',2,'next'),
+mk('psy','Psychosociologie de la publicité','S6',2,'next'),
+mk('rse','Responsabilité sociétale des entreprises','S6',2,'next'),
+mk('mond','Mondialisation','L1',1,'cat'),
+mk('anth','Anthropologie de la communication','L1',1,'cat')
+],logs:[],extra:[],done:{},set:{len:90,max:3,st:8,en:22,lead:20,hor:14,win:[['12:00','14:00'],['15:00','18:00'],['20:30','22:00']]}};
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S||!S.subs)S=JSON.parse(JSON.stringify(DEF));
+function mig(){S.set=Object.assign({},DEF.set,S.set);if(!Array.isArray(S.set.win)||!S.set.win.length)S.set.win=DEF.set.win.map(w=>w.slice());S.subs.forEach(x=>{x.ch=x.ch||[]});S.extra=S.extra||[];S.logs=S.logs||[];S.done=S.done||{}}
+mig();
+const save=()=>{S.ts=Date.now();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}sched()};
+// Emploi du temps du groupe TD10 (date, début, fin, matière, salle, enseignant)
+const A='Amphi Pré-Fa';
+const E=[
+['2026-12-08','08:00','10:00','rsn',A,'S.S. Sarr'],
+['2026-12-09','08:00','11:00','emf',A,'S.S. Sarr'],['2026-12-09','11:00','13:00','ad',A,'M. Mbow'],
+['2026-12-10','08:00','10:30','ad',A,'M. Mbow'],['2026-12-10','11:00','13:00','rsn',A,'S.S. Sarr'],
+['2026-12-11','08:00','12:00','grc','','M.D. Diallo'],
+['2026-12-12','08:00','11:00','tfac','','O.N. Gueye'],['2026-12-12','17:30','20:00','pao','','InDesign'],
+['2026-12-14','08:00','11:00','rsn',A,'S.S. Sarr'],['2026-12-14','17:30','20:00','cdc','','Nd. A. Fall'],
+['2026-12-15','10:30','13:00','cdc','','Nd. A. Fall'],
+['2026-12-16','08:00','11:00','emf',A,'S.S. Sarr'],['2026-12-16','11:00','13:00','ad',A,'M. Mbow'],
+['2026-12-17','08:00','10:30','ad',A,'M. Mbow'],['2026-12-17','11:00','13:00','rsn',A,'S.S. Sarr'],
+['2026-12-18','08:00','12:00','grc','Salle Com','M.D. Diallo'],
+['2026-12-19','08:00','11:00','tfac','','O.N. Gueye'],['2026-12-19','17:30','20:00','pao','','InDesign'],
+['2026-12-21','08:00','11:00','rsn',A,'S.S. Sarr'],['2026-12-21','17:30','20:00','cdc','','Nd. A. Fall'],
+['2026-12-22','10:30','13:00','cdc','','Nd. A. Fall'],
+['2026-12-23','08:00','11:00','emf',A,'S.S. Sarr'],['2026-12-23','11:00','13:00','ad',A,'M. Mbow']
+];
+const sub=id=>S.subs.find(s=>s.id===id);
+const nm=id=>{const s=sub(id);return s?s.n:'Matière supprimée'};
+const short=n=>n.replace(/\s*\(.*\)/,'');
+const evs=k=>E.filter(e=>e[0]===k).map(e=>({a:tm(e[1]),b:tm(e[2]),id:e[3],room:e[4],prof:e[5]})).concat(S.extra.map((x,i)=>({...x,i})).filter(x=>x.d===k).map(x=>({a:tm(x.a),b:tm(x.b),id:null,t:x.t,i:x.i,room:'',prof:''}))).sort((x,y)=>x.a-y.a);
+const exams=k=>S.subs.filter(s=>s.ex===k);
+// matières encore à travailler : examen pas encore passé
+const live=k=>S.subs.filter(s=>!(s.ex&&s.ex<k));
+function freeW(k){
+  const ev=evs(k).map(e=>[e.a,e.b]),out=[];
+  for(const w of S.set.win){
+    let sg=[[tm(w[0]),tm(w[1])]];
+    for(const[x,y]of ev)sg=sg.flatMap(([a,b])=>y<=a||x>=b?[[a,b]]:[[a,Math.min(x,b)],[Math.max(y,a),b]].filter(z=>z[1]>z[0]));
+    out.push(...sg);
+  }
+  return out.filter(w=>w[1]-w[0]>=45).sort((x,y)=>x[0]-y[0]);
+}
+// cadence des révisions avant examen : plus l’examen approche, plus c’est fréquent
+const due=(d,l)=>d>=1&&d<=l&&(d<=7||(d<=14?d%2===0:d%4===0));
+function plan(k){
+  const slots=[];
+  for(const[a,b]of freeW(k)){let t=a;while(b-t>=45){const e=Math.min(t+S.set.len,b);slots.push([t,e]);t=e+10}}
+  const req=live(k).filter(s=>s.ex&&due(diff(s.ex,k),s.ld||S.set.lead)).sort((x,y)=>diff(x.ex,k)-diff(y.ex,k));
+  const nn=Math.max(S.set.max,req.length),cnt={},ev=evs(k),prev=evs(add(k,-1)),res=[];
+  let pick=slots;if(slots.length>nn){pick=[];for(let i=0;i<nn;i++)pick.push(slots[nn===1?0:Math.round(i*(slots.length-1)/(nn-1))])}
+  const act=live(k).filter(s=>s.st!=='next');
+  pick.forEach((sl,j)=>{
+    let best=null,why='';
+    if(j<req.length){best=req[j];const d=diff(best.ex,k);why=d===1?'Dernière révision avant l’examen':'Examen dans '+d+' jours'}
+    else if(j<S.set.max){
+      let bs=-9;
+      act.forEach((s,i)=>{
+        let sc=s.st==='cat'?2.2:2.5;
+        if(ev.some(e=>e.id===s.id&&e.b<=sl[0]))sc+=2.5;
+        if(prev.some(e=>e.id===s.id))sc+=1;
+        sc+=s.c*.2-(cnt[s.id]||0)*1.8-i*.001;
+        if(sc>bs){bs=sc;best=s;why=s.st==='cat'?'Rattrapage L1':ev.some(e=>e.id===s.id&&e.b<=sl[0])?'Après le cours du jour':'Révision régulière'}
+      });
+    }
+    if(best){cnt[best.id]=(cnt[best.id]||0)+1;res.push({a:sl[0],b:sl[1],id:best.id,why,ex:j<req.length,cat:best.st==='cat',key:k+'|'+sl[0]+'|'+best.id})}
+  });
+  return res;
+}
+let showPast=false,tab='today',flt='all',pend=null,OP={},T={id:'',tot:25*60,rem:25*60,run:false,end:0,iv:null};
+const TABS=[['today','home','Accueil'],['plan','cal','Planning'],['subs','book','Matières'],['edt','clock','Emploi du temps'],['timer','timer','Minuteur'],['stats','chart','Stats'],['sync','cloud','Synchro']];
+function go(t){tab=t;render()}
+function render(){
+  $('#nav').innerHTML=TABS.map(([k,i,l])=>`<button class="${k===tab?'on':''}" onclick="go('${k}')">${ic(i,16)} ${l}</button>`).join('');
+  $('#main').innerHTML=({today:vToday,plan:vPlan,subs:vSubs,edt:vEdt,timer:vTimer,stats:vStats,sync:vSync})[tab]();
+  if(tab==='timer')upT();
+}
+const ST={on:'En cours',next:'À venir',cat:'Rattrapage L1'};
+const ini=n=>{const m=n.match(/\(([A-Z]{2,5})\)/);return m?m[1].slice(0,3):n.replace(/[^A-Za-zÀ-ÿ ]/g,'').split(' ').filter(w=>w.length>2).slice(0,2).map(w=>w[0].toUpperCase()).join('')||'?'};
+const av=id=>{const s=sub(id);return s?`<span class="av ${s.sem}">${esc(ini(s.n))}</span>`:''};
+const exTag=s=>s.ex?(s.ex<today()?'<span class="tag">Examen passé</span>':`<span class="tag ex">Examen ${diff(s.ex,today())===0?'aujourd’hui':'dans '+diff(s.ex,today())+' j'}</span>`):'';
+function mins(from,to){return S.logs.filter(l=>(!from||l.d>=from)&&(!to||l.d<=to)).reduce((a,l)=>a+l.m,0)}
+function blocks(k){
+  const p=plan(k);
+  return p.map(p=>`<div class="row ${S.done[p.key]?'past':''}"><input type="checkbox" ${S.done[p.key]?'checked':''} onchange="tg('${p.key}')"><span class="t">${ft(p.a)}–${ft(p.b)}</span>${av(p.id)}<div class="grow">${esc(short(nm(p.id)))}<div class="mu">${ic(p.ex?'target':p.cat?'redo':'pen',13)} ${p.why}</div></div>${p.ex?'<span class="tag ex">Examen</span>':''}<button class="b" onclick="startT('${p.id}',${p.b-p.a})">Lancer</button></div>`).join('')||'<div class="mu" style="padding:8px 0">Aucune révision prévue sur cette journée.</div>';
+}
+function classes(k){
+  const x=exams(k).map(s=>`<div class="row"><span class="t">Examen</span><span class="av" style="--c:var(--ex)">!</span><div class="grow"><b>${esc(short(s.n))}</b></div><span class="tag ex">Jour J</span></div>`).join('');
+  return x+(evs(k).map(e=>`<div class="row"><span class="t">${ft(e.a)}–${ft(e.b)}</span>${e.id?av(e.id):'<span class="av">•</span>'}<div class="grow">${esc(e.id?short(nm(e.id)):e.t)}<div class="mu">${e.id?ic('book',13)+' Cours · ':ic('cal',13)+' '}${esc([e.room,e.prof].filter(Boolean).join(' · '))}</div></div></div>`).join('')||(x?'':'<div class="mu" style="padding:8px 0">Pas de cours.</div>'));
+}
+function nextUp(k){
+  const n=new Date().getHours()*60+new Date().getMinutes(),it=[];
+  evs(k).forEach(e=>it.push({a:e.a,b:e.b,t:e.id?short(nm(e.id)):e.t,s:'Cours · '+[e.room,e.prof].filter(Boolean).join(' · ')}));
+  plan(k).filter(p=>!S.done[p.key]).forEach(p=>it.push({a:p.a,b:p.b,t:'Réviser : '+short(nm(p.id)),s:p.why,id:p.id}));
+  return it.sort((x,y)=>x.a-y.a).find(i=>i.b>n);
+}
+function vToday(){
+  const k=today(),k1=add(k,1),nx=nextUp(k),p=plan(k),dn=p.filter(x=>S.done[x.key]).length,m=mins(k,k),goal=S.set.goal||180,pc=Math.min(100,Math.round(m/goal*100));
+  const up=S.subs.filter(s=>s.ex&&s.ex>=k).sort((a,b)=>a.ex>b.ex?1:-1),cat=S.subs.filter(s=>s.st==='cat'&&!(s.ex&&s.ex<k)),h=new Date().getHours();
+  const tp=plan(k1),tc=evs(k1);
+  const week=[0,1,2,3,4,5,6].map(i=>{const d=add(k,i);return `<div class="wd ${i===0?'on':''}"><small>${JR[dd(d).getDay()].slice(0,3)}</small><b>${dd(d).getDate()}</b><span>${exams(d).length?'<i class="dt ex"></i>':''}${evs(d).length?'<i class="dt"></i>':''}${plan(d).length?'<i class="dt rv"></i>':''}</span></div>`}).join('');
+  const done=S.subs.reduce((a,s)=>a+s.ch.filter(c=>c.d).length,0);
+  return `<div class="hi"><span>${lab(k)}</span>${h<12?'Bonjour':h<18?'Bon après-midi':'Bonsoir'}</div>
+  <div class="hero"><div><small>Prochaine étape</small>${nx?`<b>${esc(nx.t)}</b><div style="opacity:.85;font-size:13px">${ft(nx.a)}–${ft(nx.b)} · ${esc(nx.s)}</div>`:'<b>Journée terminée</b><div style="opacity:.85;font-size:13px">Rien d’autre de prévu aujourd’hui.</div>'}</div>${nx&&nx.id?`<button onclick="startT('${nx.id}',${nx.b-nx.a})">${ic('play',14)} Lancer le minuteur</button>`:''}</div>
+  <div class="card"><h2>${ic('book')} Cours · aujourd’hui</h2>${classes(k)}</div>
+  <div class="card"><h2>${ic('pen')} À réviser aujourd’hui</h2>${blocks(k)}</div>
+  <div class="card tmr"><h2>${ic('moon')} À réviser demain <span class="tag">${lab(k1)}</span></h2>${tp.length?tp.map(x=>`<div class="row"><span class="t">${ft(x.a)}–${ft(x.b)}</span>${av(x.id)}<div class="grow">${esc(short(nm(x.id)))}<div class="mu">${ic(x.ex?'target':x.cat?'redo':'pen',13)} ${x.why}</div></div>${x.ex?'<span class="tag ex">Examen</span>':''}</div>`).join(''):'<div class="mu" style="padding:8px 0">Aucune révision prévue demain : journée libre.</div>'}
+  ${tc.length||exams(k1).length?`<h3>Cours de demain</h3>${classes(k1)}`:'<div class="free">Pas de cours demain.</div>'}</div>
+  <div class="card"><h2>${ic('cal')} Cette semaine</h2><div class="week">${week}</div><div class="mu" style="margin-top:10px"><span style="color:var(--S6)">●</span> cours &nbsp; <span style="color:var(--pr)">●</span> révisions &nbsp; <span style="color:var(--ex)">●</span> examen</div></div>
+  <div class="grid"><div class="kpi" style="display:flex;gap:12px;align-items:center"><div class="ring" style="--p:${pc}%"><i>${pc}%</i></div><div><b style="font-size:20px">${hm(m)}</b><span>sur ${goal/60} h visées</span></div></div><div class="kpi g"><b>${dn}/${p.length}</b><span>blocs terminés aujourd’hui</span></div><div class="kpi g"><b>${up[0]?'J-'+diff(up[0].ex,k):'—'}</b><span>${up[0]?esc(short(up[0].n)):'aucun examen daté'}</span></div><div class="kpi g"><b>${done}</b><span>chapitres revus</span></div></div>
+  <div class="card"><h2>${ic('target')} Examens à venir</h2>${up.length?up.slice(0,5).map(s=>{const d=diff(s.ex,k);return `<div class="row">${av(s.id)}<div class="grow">${esc(short(s.n))}<div class="bar" style="margin-top:6px"><i style="width:${Math.max(4,100-Math.min(100,d/(s.ld||S.set.lead)*100))}%"></i></div></div><span class="tag ex">${d===0?'Aujourd’hui':'J-'+d}</span></div>`}).join(''):'<div class="mu">Ajoute une date d’examen dans Matières : les révisions se placent toutes seules.</div>'}</div>
+  ${cat.length?`<div class="card"><h2>${ic('redo')} Rattrapage L1</h2>${cat.map(s=>`<div class="row">${av(s.id)}<div class="grow">${esc(s.n)}</div></div>`).join('')}</div>`:''}`;
+}
+function vPlan(){
+  const k0=today();let h=`<div class="note">Les révisions ne sont placées que dans tes créneaux (par défaut 12h–14h, 15h–18h et 20h30–22h), jamais pendant un cours et jamais entre 8h et 10h. Chaque examen daté déclenche des révisions de plus en plus rapprochées, jusqu’à la veille. Une fois l’examen passé, la matière disparaît et ses créneaux sont libérés.</div>
+  <div class="card"><h2>Réglages</h2><div class="form">
+  <label class="mu">Révisions d’examen dès <select onchange="st('lead',+this.value)">${[7,14,20,30].map(v=>`<option ${S.set.lead===v?'selected':''} value="${v}">${v} jours avant</option>`).join('')}</select></label>
+  <label class="mu">Bloc <select onchange="st('len',+this.value)">${[45,60,90,120].map(v=>`<option ${S.set.len===v?'selected':''} value="${v}">${v} min</option>`).join('')}</select></label>
+  <label class="mu">Blocs/jour <select onchange="st('max',+this.value)">${[1,2,3,4,5,6].map(v=>`<option ${S.set.max===v?'selected':''}>${v}</option>`).join('')}</select></label>
+  ${S.set.win.map((w,i)=>`<label class="mu">Créneau ${i+1} <input type="time" value="${w[0]}" onchange="setW(${i},0,this.value)"> – <input type="time" value="${w[1]}" onchange="setW(${i},1,this.value)"></label>`).join('')}
+  <label class="mu">Objectif <select onchange="st('goal',+this.value)">${[60,120,180,240,300].map(v=>`<option ${(S.set.goal||180)===v?'selected':''} value="${v}">${v/60} h/jour</option>`).join('')}</select></label>
+  <label class="mu">Affichage <select onchange="st('hor',+this.value)">${[7,14,30].map(v=>`<option ${S.set.hor===v?'selected':''} value="${v}">${v} jours</option>`).join('')}</select></label></div></div>`;
+  for(let i=0;i<S.set.hor;i++){
+    const k=add(k0,i),fw=freeW(k).reduce((a,w)=>a+w[1]-w[0],0),used=plan(k).reduce((a,p)=>a+p.b-p.a,0);
+    h+=`<div class="card"><h2>${lab(k)}${i===0?' · aujourd’hui':''}</h2>${evs(k).length||exams(k).length?classes(k):''}${blocks(k)}<div class="free">Temps libre restant : ${hm(Math.max(0,fw-used))}</div></div>`;
+  }
+  return h;
+}
+function vSubs(){
+  const fl=[['all','Toutes'],['on','En cours'],['next','À venir'],['cat','Rattrapage L1']];
+  let h=`<div class="seg" style="margin-bottom:12px">${fl.map(([k,l])=>`<button class="${flt===k?'on':''}" onclick="flt='${k}';render()">${l}</button>`).join('')}</div>`;
+  for(const[sem,t]of[['S5','Semestre 5 · parcours CEO'],['S6','Semestre 6 · parcours CEO'],['L1','Rattrapage de L1']]){
+    const L=S.subs.filter(s=>s.sem===sem&&(flt==='all'||s.st===flt));if(!L.length)continue;
+    h+=`<div class="card"><h2>${t}</h2>${L.map(subRow).join('')}</div>`;
+  }
+  return h+`<div class="card"><h2>Ajouter une matière</h2><div class="form"><input id="sn" placeholder="Nom de la matière" style="flex:1;min-width:170px"><select id="ssem"><option value="S5">Semestre 5</option><option value="S6">Semestre 6</option><option value="L1">Rattrapage L1</option></select><select id="sst"><option value="on">En cours</option><option value="next">À venir</option><option value="cat">Rattrapage L1</option></select><button class="b p" onclick="addS()">Ajouter</button></div></div>`;
+}
+function subRow(s){
+  const dn=s.ch.filter(c=>c.d).length,pc=s.ch.length?Math.round(dn/s.ch.length*100):0,tt=S.logs.filter(l=>l.s===s.id).reduce((a,l)=>a+l.m,0);
+  return `<details ${OP[s.id]?'open':''} ontoggle="OP['${s.id}']=this.open"><summary><span class="av ${s.sem}">${esc(ini(s.n))}</span><div class="grow ${s.ex&&s.ex<today()?'past':''}">${esc(s.n)}<div class="mu">coef ${s.c} · ${ST[s.st]}${s.ch.length?' · '+pc+'% du cours revu':''}</div></div>${exTag(s)}</summary><div class="det">
+  <div class="mu" style="margin-bottom:6px">Statut de la matière</div>
+  <div class="seg">${Object.entries(ST).map(([k,l])=>`<button class="${s.st===k?'on':''}" onclick="setS('${s.id}','${k}')">${l}</button>`).join('')}</div>
+  <div class="form"><label class="mu">Date d’examen <input type="date" value="${s.ex}" onchange="setX('${s.id}',this.value)"></label><label class="mu">Réviser dès <input type="number" min="1" max="90" value="${s.ld||S.set.lead}" onchange="setL('${s.id}',this.value)" style="width:70px"> jours avant</label>${s.ex?`<button class="b" onclick="setX('${s.id}','')">Retirer la date</button>`:''}</div>
+  ${s.ex&&s.ex>=today()?`<div class="mu" style="margin-top:6px">Révisions placées automatiquement de J-${Math.min(s.ld||S.set.lead,diff(s.ex,today()))} jusqu’à la veille.</div>`:''}
+  <h3>Chapitres à réviser</h3>${s.ch.map((c,i)=>`<div class="ch"><input type="checkbox" ${c.d?'checked':''} onchange="chT('${s.id}',${i})"><span class="grow ${c.d?'past':''}">${esc(c.t)}</span><button class="b x" onclick="chD('${s.id}',${i})">×</button></div>`).join('')}
+  <div class="form"><input id="ch_${s.id}" placeholder="Ajouter un chapitre" style="flex:1;min-width:160px"><button class="b" onclick="chA('${s.id}')">Ajouter</button></div>
+  <div class="form" style="justify-content:space-between"><span class="mu">${hm(tt)} révisées</span><button class="b x" onclick="delS('${s.id}')">${pend===s.id?'Confirmer ?':'Supprimer la matière'}</button></div></div></details>`;
+}
+function vEdt(){
+  const k0=today(),days=[...new Set(E.map(e=>e[0]).concat(S.extra.map(x=>x.d),S.subs.filter(s=>s.ex).map(s=>s.ex)))].sort();
+  let h=`<div class="note">Emploi du temps du groupe TD10, parcours CEO. La communication publique du jeudi 17 n’est pas affichée (autre parcours). Pas de cours les 24, 25 et 26 décembre.</div>`;
+  const np=days.filter(k=>k<k0).length;
+  h=`<div class="form" style="margin:0 0 12px"><button class="b" onclick="showPast=!showPast;render()">${showPast?'Masquer les jours passés':'Afficher les jours passés ('+np+')'}</button></div>`+h;
+  h+=days.filter(k=>showPast||k>=k0).map(k=>`<div class="card ${k<k0?'past':''}"><h2>${lab(k)}${k===k0?' · aujourd’hui':''}</h2>${classes(k)}${evs(k).filter(e=>!e.id).map(e=>`<button class="b x" onclick="delX(${e.i})">Supprimer « ${esc(e.t)} »</button>`).join(' ')}</div>`).join('');
+  return h+`<div class="card"><h2>Ajouter un événement</h2><div class="mu">Rattrapage, TD, rendez-vous… Le planning s’adapte automatiquement.</div><div class="form"><input id="xd" type="date" value="${k0}"><input id="xa" type="time" value="16:00"><input id="xb" type="time" value="18:00"><input id="xt" placeholder="Titre" style="flex:1;min-width:140px"><button class="b p" onclick="addX()">Ajouter</button></div></div>`;
+}
+function vTimer(){
+  return `<div class="card" style="text-align:center"><h2>Minuteur de révision</h2>
+  <select id="tsub" onchange="T.id=this.value" style="max-width:100%"><option value="">Choisir une matière</option>${S.subs.filter(s=>!(s.ex&&s.ex<today())).map(s=>`<option value="${s.id}" ${T.id===s.id?'selected':''}>${esc(short(s.n))}</option>`).join('')}</select>
+  <div class="timer" id="tdisp">25:00</div><div class="bar"><i id="tbar" style="width:0"></i></div>
+  <div class="form" style="justify-content:center">${[25,45,60,90].map(v=>`<button class="b" onclick="setT(${v*60})">${v} min</button>`).join('')}<input id="tcu" type="number" min="1" placeholder="min" style="width:80px" onchange="setT(this.value*60)"></div>
+  <div class="form" style="justify-content:center"><button class="b p" id="tgo" onclick="runT()">Démarrer</button><button class="b" onclick="logT()">Enregistrer</button><button class="b" onclick="resetT()">Remise à zéro</button></div>
+  <div id="tmsg" class="mu" style="color:var(--er);margin-top:8px"></div><div class="mu" style="margin-top:6px">« Enregistrer » ajoute le temps écoulé à tes statistiques. À la fin du compte à rebours, c’est automatique.</div></div>`;
+}
+function vStats(){
+  const t=today(),days=[];for(let i=6;i>=0;i--){const k=add(t,-i);days.push([k,mins(k,k)])}
+  const mx=Math.max(60,...days.map(d=>d[1]));let streak=0;
+  for(let i=0;i<60;i++){const k=add(t,-i);if(mins(k,k)>0)streak++;else if(i>0)break}
+  const act=S.subs.filter(s=>s.st!=='next'),ch=S.subs.reduce((a,s)=>a+s.ch.length,0),cd=S.subs.reduce((a,s)=>a+s.ch.filter(c=>c.d).length,0);
+  const per=S.subs.map(s=>[s,S.logs.filter(l=>l.s===s.id).reduce((a,l)=>a+l.m,0)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]),pm=Math.max(1,per[0]?per[0][1]:1);
+  return `<div class="grid"><div class="kpi"><b>${hm(mins())}</b><span>total révisé</span></div><div class="kpi"><b>${hm(mins(days[0][0],t))}</b><span>7 derniers jours</span></div><div class="kpi"><b>${streak} j</b><span>jours d’affilée</span></div><div class="kpi"><b>${ch?Math.round(cd/ch*100)+'%':'—'}</b><span>chapitres revus</span></div><div class="kpi"><b>${act.length}</b><span>matières actives</span></div></div>
+  <div class="card"><h2>7 derniers jours</h2><div class="chart" style="margin-top:12px">${days.map(([k,m])=>`<div><i style="height:${Math.round(m/mx*90)}px"></i>${JR[dd(k).getDay()].slice(0,3)}<br>${m?hm(m):'–'}</div>`).join('')}</div></div>
+  <div class="card"><h2>Temps par matière</h2>${per.length?per.map(([s,m])=>`<div style="margin-top:10px"><div style="display:flex;justify-content:space-between;gap:8px"><span>${esc(short(s.n))}</span><span class="mu">${hm(m)}</span></div><div class="bar"><i style="width:${m/pm*100}%"></i></div></div>`).join(''):'<div class="mu">Lance le minuteur pour voir tes statistiques ici.</div>'}</div>
+  <div class="card"><button class="b x" onclick="rst()">${pend==='rst'?'Confirmer la réinitialisation ?':'Réinitialiser toutes les données'}</button></div>`;
+}
+// actions
+function tg(k){S.done[k]=!S.done[k];save();render()}
+function st(k,v){S.set[k]=v;save();render()}
+function setS(id,v){sub(id).st=v;save();render()}
+function setL(id,v){sub(id).ld=Math.max(1,Math.min(90,+v||20));save();render()}
+function setW(i,j,v){if(v)S.set.win[i][j]=v;save();render()}
+function setX(id,v){sub(id).ex=v;save();render()}
+function chA(id){const i=$('#ch_'+id),t=i.value.trim();if(!t)return;sub(id).ch.push({t,d:false});OP[id]=true;save();render()}
+function chT(id,i){const c=sub(id).ch[i];c.d=!c.d;save();render()}
+function chD(id,i){sub(id).ch.splice(i,1);save();render()}
+function delS(id){if(pend!==id){pend=id;render();return}pend=null;S.subs=S.subs.filter(s=>s.id!==id);save();render()}
+function rst(){if(pend!=='rst'){pend='rst';render();return}pend=null;S=JSON.parse(JSON.stringify(DEF));save();render()}
+function addS(){const n=$('#sn').value.trim();if(!n)return;S.subs.push(mk('m'+Date.now(),n,$('#ssem').value,2,$('#sst').value));save();render()}
+function addX(){const d=$('#xd').value,a=$('#xa').value,b=$('#xb').value,t=$('#xt').value.trim();if(!d||!a||!b||!t||b<=a)return;S.extra.push({d,a,b,t});save();render()}
+function delX(i){S.extra.splice(i,1);save();render()}
+// synchronisation GitHub (le token reste sur cet appareil, jamais dans les données)
+let G={};try{G=JSON.parse(localStorage.getItem('revgh'))||{}}catch(e){}
+const gsave=()=>{try{localStorage.setItem('revgh',JSON.stringify(G))}catch(e){}};
+const b64=x=>btoa(unescape(encodeURIComponent(x))),ub64=x=>decodeURIComponent(escape(atob(x.replace(/\n/g,''))));
+let gt=null;
+const gmsg=m=>{G.msg=m;const e=$('#gmsg');if(e)e.textContent=m};
+const gurl=()=>'https://api.github.com/repos/'+G.repo+'/contents/'+(G.path||'data.json');
+const gh=()=>({Authorization:'Bearer '+G.tok,Accept:'application/vnd.github+json'});
+async function gget(){
+  const r=await fetch(gurl()+'?t='+Date.now(),{headers:gh(),cache:'no-store'});
+  if(r.status===404)return null;
+  if(!r.ok)throw new Error(r.status===401?'Token refusé':r.status===403?'Accès refusé (permission du token)':'Erreur GitHub '+r.status);
+  const j=await r.json();G.sha=j.sha;return JSON.parse(ub64(j.content));
+}
+async function gput(retry){
+  const r=await fetch(gurl(),{method:'PUT',headers:gh(),body:JSON.stringify({message:'Mise à jour '+new Date().toISOString(),content:b64(JSON.stringify(S)),sha:G.sha||undefined})});
+  if((r.status===409||r.status===422)&&!retry){await gget();return gput(true)}
+  if(!r.ok)throw new Error('Envoi impossible ('+r.status+')');
+  const j=await r.json();G.sha=j.content.sha;gsave();
+}
+function sched(){if(!(G.on&&G.tok&&G.repo))return;clearTimeout(gt);gt=setTimeout(()=>gput().then(()=>gmsg('Synchronisé à '+new Date().toTimeString().slice(0,5))).catch(e=>gmsg(e.message)),2500)}
+function adopt(r){S=r;mig();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+async function gsync(){
+  if(!(G.tok&&G.repo))return gmsg('Renseigne le dépôt et le token.');
+  gmsg('Synchronisation…');
+  try{const r=await gget(),t=new Date().toTimeString().slice(0,5);
+    if(r&&r.subs&&(r.ts||0)>(S.ts||0)){adopt(r);render();gmsg('Données récupérées depuis GitHub à '+t)}
+    else if(r&&(r.ts||0)===(S.ts||0))gmsg('Déjà à jour ('+t+')');
+    else{await gput();gmsg('Données envoyées sur GitHub à '+t)}
+  }catch(e){gmsg(e.message+' · vérifie le dépôt, le token et ta connexion')}
+}
+async function gforce(d){
+  if(!(G.tok&&G.repo))return gmsg('Renseigne le dépôt et le token.');
+  try{const r=await gget();
+    if(d==='pull'){if(!r)return gmsg('Aucun fichier sur GitHub pour l’instant.');adopt(r);render();gmsg('Données récupérées.')}
+    else{S.ts=Date.now();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}await gput();gmsg('Données envoyées.')}
+  }catch(e){gmsg(e.message)}
+}
+function gconn(){G.repo=$('#grepo').value.trim();G.path=$('#gpath').value.trim()||'data.json';G.tok=$('#gtok').value.trim();G.on=true;G.sha=null;gsave();gsync()}
+function goff(){G.on=false;G.tok='';gsave();render()}
+function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='revisions-sauvegarde.json';a.click()}
+function imp(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.subs)throw 0;S=o;mig();save();render();gmsg('Sauvegarde importée.')}catch(e){gmsg('Fichier invalide.')}};r.readAsText(f)}
+function vSync(){
+  return `<div class="card"><h2>${ic('cloud')} Synchronisation GitHub</h2><div class="mu">Tes données sont enregistrées dans un dépôt GitHub : tu les retrouves sur ton téléphone et sur ton ordinateur. ${G.on?'<b>Synchronisation automatique activée.</b>':''}</div>
+  <div class="form"><input id="grepo" placeholder="ton-pseudo/revisions-data" value="${esc(G.repo||'')}" style="flex:1;min-width:200px"><input id="gpath" placeholder="data.json" value="${esc(G.path||'data.json')}" style="width:130px"></div>
+  <div class="form"><input id="gtok" type="password" placeholder="Token GitHub (github_pat_…)" value="${esc(G.tok||'')}" style="flex:1;min-width:200px"></div>
+  <div class="form"><button class="b p" onclick="gconn()">${G.on?'Synchroniser':'Connecter'}</button><button class="b" onclick="gforce('pull')">Récupérer depuis GitHub</button><button class="b" onclick="gforce('push')">Envoyer vers GitHub</button>${G.on?'<button class="b x" onclick="goff()">Déconnecter</button>':''}</div>
+  <div id="gmsg" class="mu" style="margin-top:8px">${esc(G.msg||'')}</div></div>
+  <div class="card"><h2>${ic('book')} Mise en place (une seule fois)</h2><ol class="st">
+  <li>Sur github.com, crée un dépôt <b>privé</b> nommé <b>revisions-data</b> (coche « Add a README »). Il contiendra tes données.</li>
+  <li>GitHub → Settings → Developer settings → Fine-grained tokens → Generate. Choisis <b>uniquement</b> ce dépôt, permission « Contents » en <b>Read and write</b>, puis copie le token.</li>
+  <li>Colle ci-dessus « ton-pseudo/revisions-data » et le token, puis clique Connecter.</li>
+  <li><b>Lien pour ton téléphone</b> : crée un dépôt <b>public</b> nommé <b>revisions</b>, envoie-y ce fichier renommé <b>index.html</b>, puis Settings → Pages → Deploy from a branch → main. Ton lien sera https://ton-pseudo.github.io/revisions/. Ouvre-le sur le téléphone, va dans Synchro et entre les mêmes informations une fois.</li></ol>
+  <div class="mu">Le token reste uniquement sur l’appareil où tu le saisis : il n’est ni dans le fichier ni dans les données envoyées. Si tu modifies sur deux appareils en même temps, la version la plus récente gagne.</div></div>
+  <div class="card"><h2>Sauvegarde manuelle</h2><div class="form"><button class="b" onclick="exp()">Exporter mes données</button><label class="b" style="cursor:pointer">Importer<input type="file" accept=".json" style="display:none" onchange="imp(this)"></label></div></div>`;
+}
+if(G.on&&G.tok&&G.repo)gsync();
+// minuteur
+const fmtT=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function upT(){const d=$('#tdisp');if(!d)return;d.textContent=fmtT(T.rem);$('#tbar').style.width=(100-T.rem/T.tot*100)+'%';$('#tgo').textContent=T.run?'Pause':'Démarrer';document.title=T.run?fmtT(T.rem)+' · Révisions':'Révisions · L3 Com · CEO'}
+function setT(s){s=Math.max(60,Math.round(s));if(T.run)return;T.tot=T.rem=s;upT()}
+function startT(id,m){T.id=id;if(!T.run)T.tot=T.rem=m*60;tab='timer';render()}
+function runT(){
+  if(T.run){T.rem=Math.max(0,Math.round((T.end-Date.now())/1000));T.run=false;clearInterval(T.iv);upT();return}
+  if(T.rem<=0)T.rem=T.tot;
+  T.run=true;T.end=Date.now()+T.rem*1000;
+  T.iv=setInterval(()=>{T.rem=Math.max(0,Math.round((T.end-Date.now())/1000));upT();if(T.rem<=0){clearInterval(T.iv);T.run=false;logT(true);try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}},500);
+  upT();
+}
+function logT(auto){
+  if(T.run)T.rem=Math.max(0,Math.round((T.end-Date.now())/1000));
+  const m=Math.round((T.tot-T.rem)/60);
+  if(!T.id){const g=$('#tmsg');if(g&&!auto)g.textContent='Choisis d’abord une matière.';return}
+  if(m<1)return;
+  S.logs.push({d:today(),s:T.id,m});save();T.run=false;clearInterval(T.iv);T.rem=T.tot;render();
+}
+function resetT(){clearInterval(T.iv);T.run=false;T.rem=T.tot;upT()}
+setInterval(()=>{const c=$('#clock');if(c)c.textContent=lab(today())+' · '+new Date().toTimeString().slice(0,5)},1000);
+render();
+</script>
+</body>
+</html>
