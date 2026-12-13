@@ -67,6 +67,28 @@ summary::-webkit-details-marker{display:none}summary::after{content:"›";color:
 details[open]>summary::after{transform:rotate(90deg)}
 .det{padding:0 0 14px}.ch{display:flex;gap:8px;align-items:center;padding:4px 0}
 .ic{flex:none;vertical-align:-3px}.mu .ic{vertical-align:-2px;opacity:.8}ol.st{padding-left:20px;margin:8px 0;color:var(--mu);font-size:14px}ol.st li{margin-bottom:6px}ol.st b{color:var(--tx)}
+.sh{display:none}html,body{overflow-x:hidden}input,select{max-width:100%}
+@media (max-width:640px){
+header{backdrop-filter:none}.hd{padding:10px 14px 8px}
+nav{position:fixed;left:0;right:0;bottom:0;margin:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--bd);gap:0;z-index:20;overflow:visible;box-shadow:0 -6px 20px rgba(40,44,100,.08)}
+nav button{flex:1;flex-direction:column;gap:3px;border:0;border-radius:12px;background:none;padding:7px 0;font-size:10px;min-width:0;justify-content:center}
+nav button.on{background:var(--ac2);color:var(--pr);box-shadow:none}
+nav button .ic{width:21px;height:21px}.lg{display:none}.sh{display:block}
+main{padding:12px 12px calc(92px + env(safe-area-inset-bottom,0px))}
+.card{padding:14px;border-radius:18px}
+.row{flex-wrap:wrap;gap:6px 10px}.row .t{min-width:0;width:100%;order:-1}
+.hero{padding:18px}.hero button{width:100%}.hero b{font-size:19px}
+.grid{grid-template-columns:1fr 1fr;gap:10px}.wide{grid-column:1/-1}
+.kpi b{font-size:22px}.timer{font-size:58px}
+.form>input,.form>select{flex:1 1 130px;min-width:0}.form>.b{flex:1 1 auto}
+.form>label{flex:1 1 100%;display:flex;gap:8px;align-items:center;justify-content:space-between}
+input,select,button.b{min-height:42px}input,select{font-size:16px}
+.seg{display:flex;width:100%}.seg button{flex:1;padding:9px 4px;font-size:12px}
+.week{gap:4px}.wd{padding:7px 0;border-radius:12px}.wd b{font-size:15px}
+h2{font-size:15px;flex-wrap:wrap}.chart{gap:6px}.chart div{font-size:10px}
+.ring{width:64px;height:64px}.ring i{width:48px;height:48px;font-size:13px}
+.av{width:34px;height:34px;border-radius:11px}.hi{font-size:20px}
+}
 </style>
 </head>
 <body>
@@ -179,10 +201,10 @@ function plan(k){
   return res;
 }
 let showPast=false,tab='today',flt='all',pend=null,OP={},T={id:'',tot:25*60,rem:25*60,run:false,end:0,iv:null};
-const TABS=[['today','home','Accueil'],['plan','cal','Planning'],['subs','book','Matières'],['edt','clock','Emploi du temps'],['timer','timer','Minuteur'],['stats','chart','Stats'],['sync','cloud','Synchro']];
+const TABS=[['today','home','Accueil','Accueil'],['plan','cal','Planning','Plan'],['subs','book','Matières','Matières'],['edt','clock','Emploi du temps','Horaire'],['timer','timer','Minuteur','Minuteur'],['stats','chart','Stats','Stats'],['sync','cloud','Synchro','Synchro']];
 function go(t){tab=t;render()}
 function render(){
-  $('#nav').innerHTML=TABS.map(([k,i,l])=>`<button class="${k===tab?'on':''}" onclick="go('${k}')">${ic(i,16)} ${l}</button>`).join('');
+  $('#nav').innerHTML=TABS.map(([k,i,l,sh])=>`<button class="${k===tab?'on':''}" onclick="go('${k}')">${ic(i,16)}<span class="lg">${l}</span><span class="sh">${sh}</span></button>`).join('');
   $('#main').innerHTML=({today:vToday,plan:vPlan,subs:vSubs,edt:vEdt,timer:vTimer,stats:vStats,sync:vSync})[tab]();
   if(tab==='timer')upT();
 }
@@ -218,7 +240,7 @@ function vToday(){
   <div class="card tmr"><h2>${ic('moon')} À réviser demain <span class="tag">${lab(k1)}</span></h2>${tp.length?tp.map(x=>`<div class="row"><span class="t">${ft(x.a)}–${ft(x.b)}</span>${av(x.id)}<div class="grow">${esc(short(nm(x.id)))}<div class="mu">${ic(x.ex?'target':x.cat?'redo':'pen',13)} ${x.why}</div></div>${x.ex?'<span class="tag ex">Examen</span>':''}</div>`).join(''):'<div class="mu" style="padding:8px 0">Aucune révision prévue demain : journée libre.</div>'}
   ${tc.length||exams(k1).length?`<h3>Cours de demain</h3>${classes(k1)}`:'<div class="free">Pas de cours demain.</div>'}</div>
   <div class="card"><h2>${ic('cal')} Cette semaine</h2><div class="week">${week}</div><div class="mu" style="margin-top:10px"><span style="color:var(--S6)">●</span> cours &nbsp; <span style="color:var(--pr)">●</span> révisions &nbsp; <span style="color:var(--ex)">●</span> examen</div></div>
-  <div class="grid"><div class="kpi" style="display:flex;gap:12px;align-items:center"><div class="ring" style="--p:${pc}%"><i>${pc}%</i></div><div><b style="font-size:20px">${hm(m)}</b><span>sur ${goal/60} h visées</span></div></div><div class="kpi g"><b>${dn}/${p.length}</b><span>blocs terminés aujourd’hui</span></div><div class="kpi g"><b>${up[0]?'J-'+diff(up[0].ex,k):'—'}</b><span>${up[0]?esc(short(up[0].n)):'aucun examen daté'}</span></div><div class="kpi g"><b>${done}</b><span>chapitres revus</span></div></div>
+  <div class="grid"><div class="kpi wide" style="display:flex;gap:12px;align-items:center"><div class="ring" style="--p:${pc}%"><i>${pc}%</i></div><div><b style="font-size:20px">${hm(m)}</b><span>sur ${goal/60} h visées</span></div></div><div class="kpi g"><b>${dn}/${p.length}</b><span>blocs terminés aujourd’hui</span></div><div class="kpi g"><b>${up[0]?'J-'+diff(up[0].ex,k):'—'}</b><span>${up[0]?esc(short(up[0].n)):'aucun examen daté'}</span></div><div class="kpi g"><b>${done}</b><span>chapitres revus</span></div></div>
   <div class="card"><h2>${ic('target')} Examens à venir</h2>${up.length?up.slice(0,5).map(s=>{const d=diff(s.ex,k);return `<div class="row">${av(s.id)}<div class="grow">${esc(short(s.n))}<div class="bar" style="margin-top:6px"><i style="width:${Math.max(4,100-Math.min(100,d/(s.ld||S.set.lead)*100))}%"></i></div></div><span class="tag ex">${d===0?'Aujourd’hui':'J-'+d}</span></div>`}).join(''):'<div class="mu">Ajoute une date d’examen dans Matières : les révisions se placent toutes seules.</div>'}</div>
   ${cat.length?`<div class="card"><h2>${ic('redo')} Rattrapage L1</h2>${cat.map(s=>`<div class="row">${av(s.id)}<div class="grow">${esc(s.n)}</div></div>`).join('')}</div>`:''}`;
 }
